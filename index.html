@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Task Manager - To Do List</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark">
+
+  <!-- Theme toggle -->
+  <button id="themeToggle" type="button" class="theme-toggle">☀ Light Mode</button>
+
+  <main class="app-wrapper">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="title-block">
+        <div class="logo-badge">TM</div>
+        <div class="title-text">
+          <h1>Task Manager · To-Do List</h1>
+          <p>Boards · Calendar · Kanban · Pomodoro · Assistant</p>
+        </div>
+      </div>
+
+      <!-- Boards -->
+      <div class="board-box">
+        <span class="board-label">Board:</span>
+        <select id="boardSelect" class="select-input small-select"></select>
+        <button id="addBoardBtn" type="button" class="btn-secondary">+ Board</button>
+      </div>
+    </header>
+
+    <!-- VIEW TABS + SEARCH -->
+    <section class="view-row">
+      <div class="view-tabs">
+        <button class="view-btn active" data-view="list">List</button>
+        <button class="view-btn" data-view="kanban">Kanban</button>
+        <button class="view-btn" data-view="calendar">Calendar</button>
+        <button class="view-btn" data-view="dashboard">Dashboard</button>
+      </div>
+
+      <input
+        type="text"
+        id="searchInput"
+        class="search-bar"
+        placeholder="Search tasks..."
+      />
+    </section>
+
+    <!-- INPUT SECTION -->
+    <section class="input-section" id="inputSection">
+      <div class="field-group">
+        <label class="field-label" for="taskTitle">Task name</label>
+        <input
+          id="taskTitle"
+          class="text-input"
+          type="text"
+          placeholder="e.g., Complete DBMS assignment"
+        />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="taskPriority">Priority</label>
+        <select id="taskPriority" class="select-input">
+          <option>High</option>
+          <option>Medium</option>
+          <option>Low</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="taskCategory">Category</label>
+        <select id="taskCategory" class="select-input">
+          <option>Study</option>
+          <option>Work</option>
+          <option>Personal</option>
+          <option>Project</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="taskDue">Due date</label>
+        <input id="taskDue" type="date" class="select-input">
+      </div>
+
+      <button class="btn-primary" id="addTaskBtn" type="button">
+        + Add Task
+      </button>
+    </section>
+
+    <!-- FILTERS ROW -->
+    <section class="controls-row" id="controlsRow">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+      </div>
+
+      <div class="view-time-tabs">
+        <button class="time-btn active" data-time="all">All time</button>
+        <button class="time-btn" data-time="day">Today</button>
+        <button class="time-btn" data-time="week">This week</button>
+        <button class="time-btn" data-time="month">This month</button>
+      </div>
+
+      <select id="categoryFilterSelect" class="select-input small-select">
+        <option value="all">All categories</option>
+        <option value="Study">Study</option>
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Project">Project</option>
+      </select>
+    </section>
+
+    <!-- PROGRESS + POMODORO -->
+    <section class="progress-pomo-row" id="progressPomoRow">
+      <div class="progress-section">
+        <div class="progress-info">
+          <span id="progressText">0 / 0 completed (0%)</span>
+        </div>
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="progressBar"></div>
+        </div>
+        <div id="categoryStats" class="category-stats">No tasks yet.</div>
+      </div>
+
+      <div class="pomo-section">
+        <h2>Pomodoro</h2>
+        <div class="pomo-timer">
+          <span id="pomoLabel">Focus</span>
+          <span id="pomoTime">25:00</span>
+        </div>
+        <div class="pomo-controls">
+          <button id="pomoStart" type="button" class="btn-secondary">Start</button>
+          <button id="pomoPause" type="button" class="btn-secondary">Pause</button>
+          <button id="pomoReset" type="button" class="btn-secondary">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIST VIEW -->
+    <section id="listView" class="view-panel">
+      <section class="task-list" id="taskList"></section>
+    </section>
+
+    <!-- KANBAN VIEW -->
+    <section id="kanbanView" class="view-panel hidden">
+      <div class="kanban-board">
+        <div class="kanban-column" data-column="todo">
+          <h3>To-Do</h3>
+          <div class="kanban-column-body" id="col-todo"></div>
+        </div>
+        <div class="kanban-column" data-column="progress">
+          <h3>In Progress</h3>
+          <div class="kanban-column-body" id="col-progress"></div>
+        </div>
+        <div class="kanban-column" data-column="done">
+          <h3>Done</h3>
+          <div class="kanban-column-body" id="col-done"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR VIEW -->
+    <section id="calendarView" class="view-panel hidden">
+      <div class="calendar-header">
+        <button id="prevMonth" class="btn-secondary" type="button">‹</button>
+        <h2 id="calendarTitle">Month Year</h2>
+        <button id="nextMonth" class="btn-secondary" type="button">›</button>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboardView" class="view-panel hidden">
+      <div class="dashboard-grid">
+        <div class="dash-card">
+          <h3>Summary</h3>
+          <p id="dashSummary"></p>
+        </div>
+        <div class="dash-card">
+          <h3>By Priority</h3>
+          <p id="dashPriority"></p>
+        </div>
+        <div class="dash-card">
+          <h3>By Category</h3>
+          <p id="dashCategory"></p>
+        </div>
+        <div class="dash-card assistant-card">
+          <h3>Assistant</h3>
+          <div id="assistantOutput" class="assistant-output">
+            Click “Get Suggestions” to analyze your board.
+          </div>
+          <button id="assistantBtn" class="btn-secondary" type="button">
+            Get Suggestions
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <span class="footer-brand">Task Manager 2025</span>
+      <span class="small-text">Multiple boards · Kanban · Calendar · Pomodoro · Offline-ready.</span>
+    </footer>
+  </main>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
